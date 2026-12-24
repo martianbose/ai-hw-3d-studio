@@ -43,3 +43,15 @@ flowchart LR
   BRIDGE --> GATE["physics-sim/gate.py"] --> MANIFEST["physics-sim/verify_bench_manifest.py"]
   PYTEST --> TESTS["tests/test_gates_and_patches.py"]
 ```
+
+## Runnable Verification & Schema Contract
+
+- **Schema contract:** `specs/schemas/product.schema.json` (verify exact required properties and draft version in the file before editing).
+- **Input trace:** `ai-os-runtime/traces/edge_glasses_throttle.jsonl` and `bench-logs/manifest.json`.
+- **Gate & manifest checks:** `physics-sim/gate.py` and `physics-sim/verify_bench_manifest.py`.
+
+```bash
+grep -rnE '^(<<<<<<<|=======|>>>>>>>)' . || echo "No conflict markers"
+pytest -q
+# Expected: exit 0 and all gate/rollback/manifest tests passing
+```
