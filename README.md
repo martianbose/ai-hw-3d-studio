@@ -1,3 +1,5 @@
+# ai-hw-3d-studio
+
 ## Overview
 
 `ai-hw-3d-studio` is an AI-assisted hardware and 3D engineering workspace focused on verifying runtime behavior, physics checks, and release readiness before code is merged.
