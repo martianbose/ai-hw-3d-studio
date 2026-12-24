@@ -1,0 +1,12 @@
+{
+  "pr_ref": "PR-042",
+  "calibration_status": "bench_calibrated_v1",
+  "files": {
+    "edge-glasses-ir-power.csv": {
+      "sha256": "",
+      "required_columns": ["timestamp_s", "ambient_c", "junction_c", "npu_w", "cooling_mode", "quantization"],
+      "expected_cooling_mode": "temple_vapor_chamber",
+      "expected_quantization": "q4_k_m"
+    }
+  }
+}
