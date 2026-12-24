@@ -3,8 +3,15 @@
   "calibration_status": "bench_calibrated_v1",
   "files": {
     "edge-glasses-ir-power.csv": {
-      "sha256": "",
-      "required_columns": ["timestamp_s", "ambient_c", "junction_c", "npu_w", "cooling_mode", "quantization"],
+      "sha256": "6ee99ca26f5af39d4c7b452a32e537387c86bf39b989917393d44199014a2358",
+      "required_columns": [
+        "timestamp_s",
+        "ambient_c",
+        "junction_c",
+        "npu_w",
+        "cooling_mode",
+        "quantization"
+      ],
       "expected_cooling_mode": "temple_vapor_chamber",
       "expected_quantization": "q4_k_m"
     }

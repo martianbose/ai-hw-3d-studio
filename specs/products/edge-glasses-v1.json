@@ -1,0 +1,38 @@
+{
+  "id": "edge-glasses-v1",
+  "category": "wearable",
+  "envelope": {
+    "ambient_c": 30.0,
+    "case_area_cm2": 58.0,
+    "heat_transfer_coeff_w_m2k": 24.0,
+    "max_junction_c": 78.0,
+    "thermal_resistance_jc_c_w": 1.8,
+    "battery_wh": 2.8,
+    "target_active_hours": 1.2
+  },
+  "mechanics": {
+    "mass_g": 46.0,
+    "max_mass_g": 52.0,
+    "front_heavy_ratio_max": 0.58
+  },
+  "rf": {
+    "ble_margin_db": 9.5,
+    "wifi_margin_db": 7.0,
+    "min_link_margin_db": 5.0
+  },
+  "bom": {
+    "unit_cost_usd": 148.0,
+    "max_unit_cost_usd": 165.0
+  },
+  "compute": {
+    "npu_tops_int8": 40,
+    "quantization": "q4_k_m",
+    "cooling": "temple_vapor_chamber"
+  },
+  "workload": {
+    "npu_w": 1.02,
+    "soc_w": 0.55,
+    "rf_w": 0.25,
+    "display_w": 0.3
+  }
+}

@@ -1,0 +1,2 @@
+timestamp_s,ambient_c,junction_c,npu_w,cooling_mode,quantization
+0,30.0,54.2,1.02,temple_vapor_chamber,q4_k_m
