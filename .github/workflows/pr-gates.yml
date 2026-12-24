@@ -16,4 +16,10 @@ jobs:
       - run: PYTHONPATH=workstation-3d/evals python3 workstation-3d/evals/run_evals.py
       - run: python3 ai-os-runtime/replay_telemetry.py --trace ai-os-runtime/traces/edge_glasses_throttle.jsonl
       - run: python3 physics-sim/verify_bench_manifest.py --manifest bench-logs/manifest.json --bench-dir bench-logs
+<<<<<<< HEAD
       - run: pytest -q
+=======
+      - env:
+        PYTHONPATH: physics-sim:workstation-3d/evals:cad-pipeline:ai-os-runtime
+      run: pytest -q
+>>>>>>> origin/main

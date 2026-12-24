@@ -1,5 +1,6 @@
 # ai-hw-3d-studio
 
+<<<<<<< HEAD
 ## Overview
 
 `ai-hw-3d-studio` is an AI-assisted hardware and 3D engineering workspace focused on verifying runtime behavior, physics checks, and release readiness before code is merged.
@@ -33,11 +34,15 @@ pytest -q
 - Current branch: `feat/v1-release-docs` (synced with `origin/main`)
 - Conflict check: `grep -rnE '^(<<<<<<<|=======|>>>>>>>)' . || echo "No conflict markers"`
 - Test suite: `pytest -q`
+=======
+> Hardware-software co-design and verification harness for **edge-glasses-v1** and **desk-hub-v1**.
+>>>>>>> origin/main
 
 ## System Architecture
 
 ```mermaid
 flowchart LR
+<<<<<<< HEAD
   PR[".github/workflows/pr-gates.yml"] --> PYTEST["pytest -q"]
   TRACES["ai-os-runtime/traces/edge_glasses_throttle.jsonl"] --> REPLAY["ai-os-runtime/replay_telemetry.py"] --> BRIDGE["ai-os-runtime/bridge_contract.py"]
   BRIDGE --> GATE["physics-sim/gate.py"] --> MANIFEST["physics-sim/verify_bench_manifest.py"]
@@ -55,3 +60,34 @@ grep -rnE '^(<<<<<<<|=======|>>>>>>>)' . || echo "No conflict markers"
 pytest -q
 # Expected: exit 0 and all gate/rollback/manifest tests passing
 ```
+=======
+    subgraph Authoring["Authoring & Rails"]
+        UI["3D Workstation UI\nInspectorFlashBridge.ts"] <--> PATCH["Patch Engine & Rollback\npatch_engine.py"]
+    end
+    subgraph Contracts["Contracts & Evidence"]
+        SPEC["Product Envelopes\nspecs/products/*.json"]
+        BENCH["Bench Telemetry\nbench-logs/*"]
+    end
+    subgraph Gates["Verification & Exports"]
+        PHYS["Physics Gate\ngate.py"]
+        VERIFY["SHA-256 Verifier\nverify_bench_manifest.py"]
+        CAD["CAD & BOM Exporters\ncad-pipeline/*.py"]
+        TESTS["Tests & Evals\npytest + run_evals.py"]
+    end
+    subgraph Runtime["Runtime & CI"]
+        OS["AI-OS Replay\nreplay_telemetry.py"]
+        CI["PR Gates CI\npr-gates.yml"]
+    end
+    PATCH --> SPEC
+    SPEC --> PHYS & CAD & TESTS
+    BENCH --> VERIFY --> PHYS
+    PHYS --> OS
+    OS -. "throttle / hysteresis" .-> UI
+    PHYS & VERIFY & CAD & TESTS & OS --> CI
+```
+
+## Prerequisites
+
+- Python `3.12+` with `jsonschema` and `pytest`.
+- Generated artifacts under `artifacts/<product-id>/`: `temple_artifact.json`, `bom_rollup.csv`, `edge_glasses_temple.step`, and `cad_clearance_report.json`.
+>>>>>>> origin/main
