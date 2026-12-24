@@ -12,6 +12,7 @@ jobs:
           python-version: "3.12"
       - run: pip install jsonschema pytest
       - run: python3 physics-sim/gate.py --schema specs/schemas/product.schema.json --spec specs/products/edge-glasses-v1.json
+      - run: python3 physics-sim/gate.py --schema specs/schemas/product.schema.json --spec specs/products/desk-hub-v1.json
       - run: PYTHONPATH=workstation-3d/evals python3 workstation-3d/evals/run_evals.py
       - run: python3 ai-os-runtime/replay_telemetry.py --trace ai-os-runtime/traces/edge_glasses_throttle.jsonl
       - run: python3 physics-sim/verify_bench_manifest.py --manifest bench-logs/manifest.json --bench-dir bench-logs
