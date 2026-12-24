@@ -3,7 +3,7 @@
   "calibration_status": "bench_calibrated_v1",
   "files": {
     "edge-glasses-ir-power.csv": {
-      "sha256": "6bce63d31647093cc37b2ab7c17745a5920e20d5f1a9a7c99ac63d1d96ce774d",
+      "sha256": "6ee99ca26f5af39d4c7b452a32e537387c86bf39b989917393d44199014a2358",
       "required_columns": [
         "timestamp_s",
         "ambient_c",
