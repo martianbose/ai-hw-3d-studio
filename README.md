@@ -15,12 +15,28 @@
 
 ```mermaid
 flowchart LR
-    UI[3D UI Flash Bridge] <--> PATCH[Patch Engine & Rollback]
-    PATCH --> SPEC[Specs & Schemas]
-    SPEC --> PHYS[Physics Gate]
-    BENCH[Bench CSV + Manifest] --> VERIFY[SHA-256 Verifier] --> PHYS
-    SPEC --> CAD[CAD / BOM Exporters]
-    PHYS --> OS[AI-OS Replay]
+    subgraph Authoring["Authoring & Rails"]
+        UI["3D UI Flash Bridge\nInspectorFlashBridge.ts"] <--> PATCH["Patch Engine & Rollback\npatch_engine.py"]
+    end
+    subgraph Contracts["Contracts & Evidence"]
+        SPEC["Product Specs & Schemas\nspecs/products/*.json"]
+        BENCH["Bench Logs & Manifest\nbench-logs/*.csv + manifest.json"]
+    end
+    subgraph Verification["Gates & Exports"]
+        PHYS["Physics Gate\nphysics-sim/gate.py"]
+        VERIFY["SHA-256 Verifier\nverify_bench_manifest.py"]
+        CAD["CAD & BOM Exporters\ncad-pipeline/*.py"]
+        TESTS["Evals & Tests\nrun_evals.py + pytest"]
+    end
+    subgraph Runtime["Target Runtime & CI"]
+        OS["AI-OS Replay\nreplay_telemetry.py"]
+        CI["PR Gates CI\npr-gates.yml"]
+    end
+    PATCH --> SPEC
+    SPEC --> PHYS & CAD & TESTS
+    BENCH --> VERIFY --> PHYS
+    PHYS --> OS
     OS -.-> UI
-    PHYS & VERIFY & CAD & OS --> CI[PR Gates CI]
+    PHYS & VERIFY & CAD & TESTS & OS --> CI
 ```
+
