@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "category",
+    "envelope",
+    "mechanics",
+    "rf",
+    "bom",
+    "compute",
+    "workload"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "wearable",
+        "desk_hub",
+        "handheld"
+      ]
+    },
+    "envelope": {
+      "type": "object",
+      "required": [
+        "ambient_c",
+        "case_area_cm2",
+        "heat_transfer_coeff_w_m2k",
+        "max_junction_c",
+        "thermal_resistance_jc_c_w",
+        "battery_wh",
+        "target_active_hours"
+      ]
+    },
+    "mechanics": {
+      "type": "object",
+      "required": [
+        "mass_g",
+        "max_mass_g",
+        "front_heavy_ratio_max"
+      ]
+    },
+    "rf": {
+      "type": "object",
+      "required": [
+        "ble_margin_db",
+        "wifi_margin_db",
+        "min_link_margin_db"
+      ]
+    },
+    "bom": {
+      "type": "object",
+      "required": [
+        "unit_cost_usd",
+        "max_unit_cost_usd"
+      ]
+    },
+    "compute": {
+      "type": "object",
+      "required": [
+        "npu_tops_int8",
+        "quantization",
+        "cooling"
+      ]
+    },
+    "workload": {
+      "type": "object",
+      "required": [
+        "npu_w",
+        "soc_w",
+        "rf_w",
+        "display_w"
+      ]
+    }
+  }
+}
