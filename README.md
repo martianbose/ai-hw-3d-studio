@@ -40,3 +40,7 @@ flowchart LR
     PHYS & VERIFY & CAD & TESTS & OS --> CI
 ```
 
+## Prerequisites
+
+- **Runtime:** Python `3.12+` with `jsonschema` and `pytest` (`pip install jsonschema pytest`).
+- **Generated artifacts (`artifacts/<product-id>/`):** `temple_artifact.json`, `bom_rollup.csv`, `edge_glasses_temple.step`, and `cad_clearance_report.json` produced by `cad-pipeline/export_temple_bom.py` and `cad-pipeline/export_step_and_check.py`.
