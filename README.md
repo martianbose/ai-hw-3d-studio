@@ -1,13 +1,15 @@
-# ai-hw-3d-studio
-
-AI-assisted hardware and 3D studio workspace combining physics simulation gates, runtime telemetry replay, and CI checks.
-
-
 ## Overview
 
--  **Physics simulation & gates:** physics-sim/gate.py and physics-sim/verify_bench_manifest.py
--  **Runtime & telemetry:** ai-os-runtime/bridge_contract.py, ai-os-runtime/replay_telemetry.py, and ai-os-runtime/traces/edge_glasses_throttle.jsonl
--  **CI checks:** .github/workflows/pr-gates.yml
+`ai-hw-3d-studio` is an AI-assisted hardware and 3D engineering workspace focused on verifying runtime behavior, physics checks, and release readiness before code is merged.
+
+Instead of treating hardware simulation, device telemetry, and pull-request checks as disconnected scripts, the repository organizes them into a traceable pipeline:
+
+- **Runtime & Telemetry (`ai-os-runtime/`):** Defines the bridge contract (`bridge_contract.py`), replays recorded device telemetry (`replay_telemetry.py`), and stores sample edge-device traces such as `traces/edge_glasses_throttle.jsonl` to reproduce throttling and runtime conditions.
+- **Physics Simulation & Gates (`physics-sim/`):** Enforces simulation-side checks (`gate.py`) and validates benchmark manifests (`verify_bench_manifest.py`) so regressions in expected constraints are caught early.
+- **Automated Testing (`tests/`):** Runs `pytest` suites (`test_gates_and_patches.py` and `conftest.py`) to verify gate logic, patches, and conflict-free integration.
+- **CI & Merge Hygiene (`.github/workflows/pr-gates.yml`):** Automates pull-request gates so branches stay clean, tested, and free of unresolved merge markers.
+
+> **Scope note:** Where 3D/CAD asset pipelines or hardware-specific tolerances are still evolving in your local checkout, document exact file formats, target devices, and reproduction commands alongside the verified test gates.
 
 ## Repository Layout
 
