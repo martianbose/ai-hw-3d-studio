@@ -23,3 +23,9 @@ git clone https://github.com/martianbose/ai-hw-3d-studio.git
 cd ai-hw-3d-studio
 pytest -q
 ```
+
+## Verification & Release Notes
+
+- Current branch: `feat/v1-release-docs` (synced with `origin/main`)
+- Conflict check: `grep -rnE '^(<<<<<<<|=======|>>>>>>>)' . || echo "No conflict markers"`
+- Test suite: `pytest -q`
