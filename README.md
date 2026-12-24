@@ -1,12 +1,26 @@
 # ai-hw-3d-studio
 
-Hardware-software co-design repository for **edge-glasses-v1** and **desk-hub-v1**, binding JSON Schema product envelopes to coupled thermal/power gates, SHA-256 bench manifests, AI-OS hysteresis replay, CAD/BOM exporters, and a rollback-safe 3D workstation.
+Hardware-software co-design repository and verification harness for **edge-glasses-v1** and **desk-hub-v1**, binding JSON Schema product envelopes to coupled thermal/power gates, SHA-256 bench manifests, AI-OS hysteresis replay, deterministic CAD/BOM exporters, and a rollback-safe 3D workstation.
 
 ## Architecture
 
-- **Specs & Schemas (`specs/`):** Enforces thermal, mass, RF, BOM, and workload contracts for `edge-glasses-v1` and `desk-hub-v1`.
-- **Physics & Manifest Gates (`physics-sim/`, `bench-logs/`):** Runs `gate.py` checks and verifies SHA-256 bench telemetry manifests (e.g., `PR-042`).
-- **AI-OS Runtime (`ai-os-runtime/`):** Replays hysteresis and throttling traces via `replay_telemetry.py`.
-- **CAD & BOM Pipeline (`cad-pipeline/`):** Exports BOM rollups and STEP clearance reports.
-- **Workstation & Patch Rails (`workstation-3d/`):** Validates edits with inverse rollback in `patch_engine.py` and drives `InspectorFlashBridge.ts`.
-- **Verification & CI (`tests/`, `.github/workflows/pr-gates.yml`):** Uses `tests/conftest.py` and `pytest -q` alongside gate scripts on pull requests.
+```mermaid
+flowchart LR
+    UI[3D Workstation & Flash Bridge] <--> PATCH[Patch Engine & Rollback]
+    PATCH --> SPEC[Product Specs & Schemas]
+    SPEC --> PHYS[Physics Gate]
+    BENCH[Bench CSV + Manifest] --> VERIFY[SHA-256 Verifier] --> PHYS
+    SPEC --> CAD[CAD & BOM Exporters]
+    PHYS --> OS[AI-OS Telemetry Replay]
+    OS -.-> UI
+    PHYS & VERIFY & CAD & OS --> CI[PR Gates CI]
+```
+
+## Subsystems
+
+- **Contracts (`specs/`):** Schema-backed envelopes for `edge-glasses-v1` and `desk-hub-v1`.
+- **Physics & Manifests (`physics-sim/`, `bench-logs/`):** Steady-state gate checks and `PR-042` SHA-256 verification.
+- **Runtime Replay (`ai-os-runtime/`):** Hysteresis and throttle-release trace validation.
+- **CAD & BOM (`cad-pipeline/`):** Deterministic BOM rollups and STEP clearance exports.
+- **Workstation Rails (`workstation-3d/`):** Guardrailed edits, inverse rollback, and inspector flash bridges.
+- **Tests & CI (`tests/`, `.github/workflows/pr-gates.yml`):** `tests/conftest.py` path setup, `pytest -q`, and PR gates.
