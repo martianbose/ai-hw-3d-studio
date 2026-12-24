@@ -9,9 +9,9 @@ from bridge_contract import HysteresisBridgeAdapter
 from verify_bench_manifest import verify_manifest
 def test_specs_pass():
  for s in ("edge-glasses-v1.json","desk-hub-v1.json"):
-  assert gate.evaluate_spec(json.loads((ROOT/"specs/products"/s).read_text()))["passed"] is True
+  assert gate.evaluate_spec(json.loads((ROOT/"specs/products"/s).read_text(encoding="utf-8")))["passed"] is True
 def test_rollback_and_manifest(tmp_path:Path):
- spec=json.loads((ROOT/"specs/products/edge-glasses-v1.json").read_text());snap=copy.deepcopy(spec)
+ spec=json.loads((ROOT/"specs/products/edge-glasses-v1.json").read_text(encoding="utf-8"));snap=copy.deepcopy(spec)
  try:apply_patch_with_rollback(spec,[{"op":"replace","path":"/envelope/max_junction_c","value":999}]);assert False
  except PatchValidationError as e:assert e.rejection.rail=="security" and spec==snap
  assert export_artifacts(ROOT/"specs/products/edge-glasses-v1.json",tmp_path)["within_bom_cap"] is True
