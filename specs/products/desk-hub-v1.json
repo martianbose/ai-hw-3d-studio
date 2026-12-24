@@ -1,0 +1,38 @@
+{
+  "id": "desk-hub-v1",
+  "category": "desk_hub",
+  "envelope": {
+    "ambient_c": 25.0,
+    "case_area_cm2": 420.0,
+    "heat_transfer_coeff_w_m2k": 18.0,
+    "max_junction_c": 85.0,
+    "thermal_resistance_jc_c_w": 1.1,
+    "battery_wh": 24.0,
+    "target_active_hours": 2.0
+  },
+  "mechanics": {
+    "mass_g": 410.0,
+    "max_mass_g": 600.0,
+    "front_heavy_ratio_max": 0.65
+  },
+  "rf": {
+    "ble_margin_db": 12.0,
+    "wifi_margin_db": 11.0,
+    "min_link_margin_db": 5.0
+  },
+  "bom": {
+    "unit_cost_usd": 140.0,
+    "max_unit_cost_usd": 220.0
+  },
+  "compute": {
+    "npu_tops_int8": 40,
+    "quantization": "q4_k_m",
+    "cooling": "graphite_spread"
+  },
+  "workload": {
+    "npu_w": 1.02,
+    "soc_w": 1.4,
+    "rf_w": 0.5,
+    "display_w": 0.8
+  }
+}
