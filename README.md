@@ -29,3 +29,13 @@ pytest -q
 - Current branch: `feat/v1-release-docs` (synced with `origin/main`)
 - Conflict check: `grep -rnE '^(<<<<<<<|=======|>>>>>>>)' . || echo "No conflict markers"`
 - Test suite: `pytest -q`
+
+## System Architecture
+
+```mermaid
+flowchart LR
+  PR[".github/workflows/pr-gates.yml"] --> PYTEST["pytest -q"]
+  TRACES["ai-os-runtime/traces/edge_glasses_throttle.jsonl"] --> REPLAY["ai-os-runtime/replay_telemetry.py"] --> BRIDGE["ai-os-runtime/bridge_contract.py"]
+  BRIDGE --> GATE["physics-sim/gate.py"] --> MANIFEST["physics-sim/verify_bench_manifest.py"]
+  PYTEST --> TESTS["tests/test_gates_and_patches.py"]
+```
